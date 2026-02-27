@@ -227,3 +227,22 @@ export interface GraphInput {
   webSearchEnabled?: boolean;
   webSearchResults?: SearchResult[];
 }
+
+// Multi-file code artifact support
+export interface ArtifactFile {
+  name: string;
+  language: ProgrammingLanguageOptions;
+  code: string;
+}
+
+export interface ArtifactCodeMultiFileV3 {
+  index: number;
+  type: "code";
+  title: string;
+  // Single-file artifacts use language + code (backward compatible)
+  // Multi-file artifacts use files[] array
+  language?: ProgrammingLanguageOptions;
+  code?: string;
+  files?: ArtifactFile[];
+  activeFileIndex?: number;
+}

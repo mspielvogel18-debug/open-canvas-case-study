@@ -32,8 +32,10 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const isAuthRoute = request.nextUrl.pathname.startsWith("/auth");
+  const isShareRoute = request.nextUrl.pathname.startsWith("/share");
+  const isShareApi = request.nextUrl.pathname.startsWith("/api/share");
 
-  if (!user && !isAuthRoute) {
+  if (!user && !isAuthRoute && !isShareRoute && !isShareApi) {
     const url = request.nextUrl.clone();
     url.pathname = "/auth/login";
     return NextResponse.redirect(url);

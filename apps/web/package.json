@@ -39,7 +39,7 @@
     "@ffmpeg/util": "^0.12.2",
     "@langchain/community": "^1.1.19",
     "@langchain/core": "^0.3.80",
-    "@langchain/langgraph-sdk": "^0.0.107",
+    "@langchain/langgraph-sdk": "^1.6.5",
     "@mendable/firecrawl-js": "1.10.1",
     "@nextjournal/lang-clojure": "^1.0.0",
     "@opencanvas/shared": "*",
